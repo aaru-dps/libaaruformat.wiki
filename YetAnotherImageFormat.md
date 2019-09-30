@@ -7,7 +7,7 @@ There are a lot of formats designed for the archival, image, or otherwise, stora
 
 With the development of [The Disc Image Chef](https://github.com/discimagechef/DiscImageChef) I had to study (and sometimes even reverse engineer from scratch) almost all the available formats for storing of both magnetical and optical media.
 
-Practically all of these formats (with the exception of [MAME](https://www.mamedev.org/)'s CHD format) are propietary, undocumented formats, that only a closed source application completely knows, being all other implementations the result of poor documentation, or previous reverse engineering efforts.
+Practically all of these formats (with the exception of [MAME](https://www.mamedev.org/)'s CHD format) are proprietary, undocumented formats, that only a closed source application completely knows, being all other implementations the result of poor documentation, or previous reverse engineering efforts.
 
 Some other formats, like [QEMU](https://www.qemu.org/)'s Copy On Write format (aka, QCOW), while open source and well documented, where designed for the lifecycle of a particular emulator, missing characteristics of the represented media other emulator could need, or being constrained to a series of unrealistic parameters (e.g. expect all hard disks to be 512 bytes per sector).
 
@@ -39,7 +39,7 @@ So this bring me with the idea, of creating, yet another image format, with the 
   - [Open source, documented, reusable](#open-source-documented-reusable)
   - [Information about the dump process](#information-about-the-dump-process)
   - [Rich metadata](#rich-metadata)
-  - [Few overhead](#few-overhead)
+  - [Little overhead](#little-overhead)
   - [Protected by checksums](#protected-by-checksums)
   - [Always thinking in the future](#always-thinking-in-the-future)
 
@@ -111,7 +111,7 @@ While most of this data can be automatically generated, some of it is modified b
 
 So I called them tags. Sector tags for that extra data is linked to each sector separately (like the above described header, subheader, ECC and subchannels), or media tags for that extra data that is linked to the media (like the lead-in, first track pregap, lead-out).
 
-But the CD is not the only media having tags. To put some examples, DVDs have sector tags telling if the sector is encrypted, media tags that can be used to differentiate between the different DVD flavors (DVD-RAM vs DVD-RW), LTO tapes have a near-field memory containing tape manufacturing information and usage statistics, Apple and Amiga floppies contain sector tags that some software require, and most floppied contain an extra track with information about its duplication factory.
+But the CD is not the only media having tags. To put some examples, DVDs have sector tags telling if the sector is encrypted, media tags that can be used to differentiate between the different DVD flavors (DVD-RAM vs DVD-RW), LTO tapes have a near-field memory containing tape manufacturing information and usage statistics, Apple and Amiga floppies contain sector tags that some software require, and most floppies contain an extra track with information about its duplication factory.
 
 While some formats are able to store many of these tags, none is able to store all of them. Worse even, some applications modify the tags! (e.g. Alcohol 120% modifies the DVD type in the corresponding media tag, so if you dump a DVD-R or a DVD-RAM, the media tag stored in the image file will tell it was a DVD-ROM in both).
 
@@ -136,7 +136,7 @@ This is for example the case of magnetic tapes that store digital data. These ta
 
 A tape can be partitioned in several independent pieces. Each partition, can contain a number of files (started from zero), with a special marker telling the drive a file has ended. Then a file is divided in blocks.
 
-Variable block size was easy as data chunks are closed and a new one is created everytime the block size they contain changes.
+Variable block size was easy as data chunks are closed and a new one is created every time the block size they contain changes.
 
 But for these tapes new types of chunks where added to dicformat to store the partitions and files information.
 
@@ -149,7 +149,7 @@ Open source, documented, reusable
 
 Any kind of archival format must be open source, as otherwise it would be contrary to the very spirit of preservation. And that's why dicformat is LGPL. This also forces any change made to it to stay opensource preventing being overtaken by a closed source entity, yet being able to be used by any closed source software.
 
-That you are reading this is a demostration of the intentions of having documented the whole format.
+That you are reading this is a demonstration of the intentions of having documented the whole format.
 
 And reusability comes in modularity. Being a C# module at the moment, with an in-progress implementation being created in C90 to ensure the format can be used by anyone who wants to use it, including emulators, media dumping solutions, virtual drives, etc.
 
@@ -171,7 +171,7 @@ Besides including metadata about the dump process, dicformat is able to store ri
 
 Storing also scans and other images related to the media is in the backlog, yet to be implemented.
 
-Few overhead
+Little overhead
 ------------
 
 All the design of dicformat goes around the most efficient way to be able to store any information a drive can return from a media. For this reason the format does not store any unused chunk, and chunks are designed to have as less overhead as possible.
