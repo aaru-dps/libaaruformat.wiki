@@ -65,7 +65,7 @@ The chosen algorithms where [LZMA](https://en.wikipedia.org/wiki/Lempel%E2%80%93
 
 These two formats were chosen by their compression ratio, giving the best compression ratios at the moment for the data they're designed to compress.
 
-Also, because dicformat stores a value indicating exactly what type of media the dump belongs to, the algorithm can be intelligently chosen, changed, or disabled altogether. An example of this would be both Jaguar CD discs and VideoNow discs, that store game data and video data respectively as audio, and FLAC would give a much lower compression ratio than FLAC.
+Also, because dicformat stores a value indicating exactly what type of media the dump belongs to, the algorithm can be intelligently chosen, changed, or disabled altogether. An example of this would be both Jaguar CD discs and VideoNow discs, that store game data and video data respectively as audio, and FLAC would give a much lower compression ratio than LZMA.
 
 Also, it is another feature that can simply be disabled at will, so the chunks will be uncompressed freely.
 
